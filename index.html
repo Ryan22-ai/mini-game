@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Interativo</h1>
+        <p class="subtitle">Teste seus conhecimentos e divirta-se aprendendo!</p>
+        
+        <div id="start-screen">
+            <div class="player-name-input">
+                <label for="player-name">Digite seu nome:</label>
+                <input type="text" id="player-name" placeholder="Seu nome aqui" maxlength="20">
+            </div>
+            <button class="btn" id="start-btn">
+                <i class="fas fa-play"></i> Iniciar Jogo
+            </button>
+        </div>
+        
+        <div id="level-screen" class="hidden">
+            <h2>Selecione o Nível de Dificuldade</h2>
+            <div class="level-options">
+                <div class="level-btn" data-level="facil">
+                    <div class="level-icon"><i class="fas fa-seedling"></i></div>
+                    <div class="level-title">Fácil</div>
+                    <div class="level-desc">10 perguntas básicas para iniciantes</div>
+                </div>
+                <div class="level-btn" data-level="medio">
+                    <div class="level-icon"><i class="fas fa-brain"></i></div>
+                    <div class="level-title">Médio</div>
+                    <div class="level-desc">10 perguntas para conhecimentos gerais</div>
+                </div>
+                <div class="level-btn" data-level="dificil">
+                    <div class="level-icon"><i class="fas fa-fire"></i></div>
+                    <div class="level-title">Difícil</div>
+                    <div class="level-desc">10 perguntas para verdadeiros especialistas</div>
+                </div>
+            </div>
+            <button class="btn" id="confirm-level-btn">Confirmar Nível</button>
+        </div>
+        
+        <div id="game-screen" class="hidden">
+            <div class="game-header">
+                <div class="player-info">
+                    Jogador: <span class="player-name-display" id="current-player">Jogador</span>
+                </div>
+                <div class="points-display">
+                    Pontos: <span id="current-points">0</span>
+                </div>
+                <div class="timer-container">
+                    <i class="fas fa-clock"></i>
+                    <div class="timer" id="timer">05:00</div>
+                </div>
+                <div class="question-counter">
+                    Pergunta <span id="current-question">1</span> de <span id="total-questions">10</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="feedback" id="feedback"></div>
+            </div>
+            
+            <div class="next-btn-container">
+                <button class="btn hidden" id="next-btn">Próxima Pergunta</button>
+            </div>
+        </div>
+        
+        <div id="end-screen" class="hidden">
+            <h2>Quiz Concluído!</h2>
+            <div class="results-container">
+                <p>Parabéns, <span id="final-player-name" class="player-name-display">Jogador</span>!</p>
+                <div class="final-score" id="final-score">0</div>
+                <p>Sua pontuação final</p>
+                
+                <div class="results-details">
+                    <div class="result-item">
+                        <div>Acertos</div>
+                        <div class="result-value" id="correct-answers">0</div>
+                        <div>de <span id="total-questions-final">10</span></div>
+                    </div>
+                    <div class="result-item">
+                        <div>Taxa de Acerto</div>
+                        <div class="result-value" id="accuracy-rate">0%</div>
+                        <div>de precisão</div>
+                    </div>
+                    <div class="result-item">
+                        <div>Nível Jogado</div>
+                        <div class="result-value" id="level-played">Fácil</div>
+                        <div>dificuldade</div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn" id="restart-btn">
+                <i class="fas fa-redo"></i> Jogar Novamente
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>Quiz Interativo - Unindo aprendizagem e diversão | <i class="fas fa-qrcode"></i> Acesse no celular</p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
